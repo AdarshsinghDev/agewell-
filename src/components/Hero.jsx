@@ -15,25 +15,24 @@ export default function Hero({ onApply }) {
   return (
     <section
       ref={ref}
+      className="hero-section"
       style={{
-        minHeight: "100vh",
-        display: "grid",
-        // Left panel = text, Right panel = photo
-        gridTemplateColumns: "1fr 1fr",
-        paddingTop: 72, // navbar height
+        minHeight: '100vh',
+        display: 'grid',
+        gridTemplateColumns: '1fr 1fr',
+        paddingTop: 72,
       }}
     >
-      {/* ══════════════════════════════════
-          LEFT PANEL — cream background, all text
-      ══════════════════════════════════ */}
+      {/* LEFT PANEL */}
       <div
+        className="hero-text-panel"
         style={{
-          background: "#FAF7F2",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          padding: "clamp(40px, 5vw, 72px)",
-          position: "relative",
+          background: '#FAF7F2',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          padding: 'clamp(40px, 5vw, 72px)',
+          position: 'relative',
         }}
       >
         {/* Rotary gold accent bar — left edge */}
@@ -66,28 +65,29 @@ export default function Hero({ onApply }) {
           </p>
         </div>
 
-        {/* Main heading — very large, stacked */}
+        {/* Main heading */}
         <div className="fade-up" style={{ marginBottom: 24 }}>
           <h1
+            className="hero-heading"
             style={{
-              fontFamily: "DM Serif Display",
-              fontSize: "clamp(44px, 5.5vw, 80px)",
+              fontFamily: 'DM Serif Display',
+              fontSize: 'clamp(44px, 5.5vw, 80px)',
               fontWeight: 400,
-              color: "#1B2B4B",
+              color: '#1B2B4B',
               lineHeight: 1.0,
               margin: 0,
             }}
           >
             Rotary Agewell
           </h1>
-          {/* "Centre" in gold, italic — visual break */}
           <h1
+            className="hero-heading"
             style={{
-              fontFamily: "DM Serif Display",
-              fontStyle: "italic",
-              fontSize: "clamp(44px, 5.5vw, 80px)",
+              fontFamily: 'DM Serif Display',
+              fontStyle: 'italic',
+              fontSize: 'clamp(44px, 5.5vw, 80px)',
               fontWeight: 400,
-              color: "#C8922A",
+              color: '#C8922A',
               lineHeight: 1.05,
               margin: 0,
             }}
@@ -210,15 +210,13 @@ export default function Hero({ onApply }) {
           </button>
         </div>
 
-        {/* Stats row — bottom of panel */}
+        {/* Stats row */}
         <div
-          className="fade-up"
+          className="fade-up hero-stats-row"
           style={{
-            marginTop: 56,
-            paddingTop: 24,
-            borderTop: "1px solid #E2D9CE",
-            display: "flex",
-            gap: 32,
+            marginTop: 56, paddingTop: 24,
+            borderTop: '1px solid #E2D9CE',
+            display: 'flex', gap: 32, flexWrap: 'wrap',
           }}
         >
           {[
@@ -255,10 +253,8 @@ export default function Hero({ onApply }) {
         </div>
       </div>
 
-      {/* ══════════════════════════════════
-          RIGHT PANEL — raw photo, no overlay
-      ══════════════════════════════════ */}
-      <div style={{ position: "relative", overflow: "hidden" }}>
+      {/* RIGHT PANEL */}
+      <div className="hero-photo-panel" style={{ position: 'relative', overflow: 'hidden' }}>
         <img
           src={HeroBG}
           alt="Senior citizens at Agewell Wellness Centre"
@@ -309,14 +305,31 @@ export default function Hero({ onApply }) {
         </div>
       </div>
 
-      {/* Mobile: stack vertically */}
+      {/* Mobile: show photo at top, stack vertically */}
       <style>{`
         @media (max-width: 860px) {
-          section > div:last-child { display: none; }
-          section {
+          .hero-section {
             grid-template-columns: 1fr !important;
             min-height: auto !important;
           }
+          .hero-photo-panel {
+            height: 260px !important;
+            order: -1;
+          }
+          .hero-text-panel {
+            padding: 32px 24px !important;
+          }
+          .hero-heading {
+            font-size: 42px !important;
+          }
+          .hero-stats-row {
+            gap: 20px !important;
+            margin-top: 32px !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .hero-heading { font-size: 36px !important; }
+          .hero-text-panel { padding: 24px 20px !important; }
         }
       `}</style>
     </section>

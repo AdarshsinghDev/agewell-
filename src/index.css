@@ -174,5 +174,8 @@ button { cursor: pointer; font-family: inherit; }
 }
 @media (max-width: 600px) {
   .section { padding: 48px 0; }
+  .container { padding: 0 16px; }
   body { font-size: 16px; }
+  /* Prevent any grid from overflowing */
+  * { min-width: 0; }
 }

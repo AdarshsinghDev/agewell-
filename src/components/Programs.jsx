@@ -118,7 +118,7 @@ export default function Programs() {
 
       {/* Timeline grid */}
       <div className="container">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
           {timeline.map((item, i) => (
             <div key={i} className="fade-up" style={{
               background: item.highlight ? '#1B2B4B' : '#FFFFFF',

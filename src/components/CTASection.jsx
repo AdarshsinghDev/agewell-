@@ -24,7 +24,7 @@ export default function CTASection({ onApply }) {
   ];
 
   return (
-    <section ref={ref} style={{ padding: '80px 32px', background: '#FFFFFF' }}>
+    <section ref={ref} style={{ padding: 'clamp(40px,6vw,80px) clamp(16px,4vw,32px)', background: '#FFFFFF' }}>
       <div style={{ maxWidth: 1160, margin: '0 auto' }}>
         <div style={{
           background: 'linear-gradient(135deg, #1B2B4B 0%, #2C4068 60%, #1B3A5C 100%)',
@@ -140,20 +140,20 @@ export default function CTASection({ onApply }) {
             {/* Stats — horizontal rule style */}
             <div style={{
               borderTop: '1px solid rgba(255,255,255,0.12)',
-              paddingTop: 40,
+              paddingTop: 32,
               display: 'flex', justifyContent: 'center',
               flexWrap: 'wrap', gap: 0,
             }}>
               {stats.map((s, i) => (
-                <div key={s.label} style={{
+                <div key={s.label} className="cta-stat" style={{
                   textAlign: 'center',
-                  padding: '0 40px',
+                  padding: '8px 28px',
                   borderRight: i < stats.length - 1 ? '1px solid rgba(255,255,255,0.12)' : 'none',
                 }}>
-                  <div style={{ fontFamily: 'DM Serif Display', fontWeight: 700, fontSize: 30, color: '#E8B44A' }}>
+                  <div style={{ fontFamily: 'DM Serif Display', fontWeight: 700, fontSize: 28, color: '#E8B44A' }}>
                     {s.value}
                   </div>
-                  <div style={{ fontFamily: 'Source Sans 3', fontSize: 13, color: 'rgba(255,255,255,0.5)', marginTop: 4, letterSpacing: '0.04em' }}>
+                  <div style={{ fontFamily: 'Source Sans 3', fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 4, letterSpacing: '0.04em' }}>
                     {s.label}
                   </div>
                 </div>
@@ -162,6 +162,20 @@ export default function CTASection({ onApply }) {
           </div>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 600px) {
+          .cta-stat {
+            border-right: none !important;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 12px 20px !important;
+            width: 50%;
+          }
+          .cta-stat:nth-child(3), .cta-stat:nth-child(4) {
+            border-bottom: none;
+          }
+        }
+      `}</style>
     </section>
   );
 }
